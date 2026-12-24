@@ -46,10 +46,10 @@ Read `references/operating-rules.md` first. What each tool does and when it appl
 
 ### A. Connect the phone system (calls come in)
 
-1. **Agree who answers.** Usually the hours table or the reception operator, so the trunk behaves like the main number. Take the id from `phone_system_options`.
+1. **Agree who answers.** Usually "like one of the account's numbers": calls then behave exactly like a call to that number (hours, menu, queue). Otherwise one destination: an operator, a queue, a ring group, the hours table. Take the choice from `phone_system_options`.
 2. **Connect.** `phone_system_connect`. The default is a trunk that signs in with a username and a password Voikit creates; that fits almost every office. Connecting by a fixed public address (no password) is only for a site with a fixed address, needs a number on the account, and waits for Voikit support's approval before it works: say so before you choose it.
 3. **Get the id.** `phone_systems_list` shows the new connection as waiting.
-4. **Hand over the settings.** `phone_system_guide` returns everything the technician enters: server, port, username, the number to dial, step-by-step instructions and a ready settings text for their phone system, and how to keep the caller's number. The password is never shown to you: the owner reads it on the connection's page in the panel and passes it to the technician themselves. If the guide says the server's name is not ready, nothing can connect yet: the owner contacts Voikit support.
+4. **Hand over the settings.** `phone_system_guide` returns everything the technician enters: server, port, username, the number to dial, step-by-step instructions and a ready settings text for their phone system, and how to keep the caller's number. The password is never given to an assistant: the guide carries a link to the connection's page, where the owner shows the password and copies it (or copies everything at once) for whoever looks after the phone system. If the guide says the server's name is not ready, nothing can connect yet: the owner contacts Voikit support.
 5. **Test.** The technician applies the settings and someone calls the business's line from a mobile.
 6. **Read the result.** `phone_systems_list` again: the state, the address it signed in from, the last call, and the verdict on the caller's number.
 7. **Lock it** when the owner confirms the site has a fixed address: `phone_system_update` limits sign-in to the address it connected from. Opening the lock later is the owner's act in the panel.

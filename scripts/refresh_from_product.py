@@ -17,10 +17,10 @@ Maintainers (the product source is private):
 
     python3 scripts/refresh_from_product.py --app ../app
 
-When the product checkout carries exports/agent-skills/product.json (written by
-the product's own exporter, which imports the real tool registry), the tools are
-taken from it; otherwise they are read from the tool definitions directly. Both
-paths are checked against exports/agent-skills/tools.lock when it exists.
+Tools are read from the product's tool definitions and checked against
+server/services/agent-tools/agent-skills.lock, the list the product writes from
+its real tool registry (npm run check:agent-skills -- --update), so a tool this
+reader would miss stops the refresh instead of slipping through.
 
 Anyone else can refresh just the tool list from a live connection:
 
@@ -44,6 +44,7 @@ from common import ROOT
 
 PRODUCT = os.path.join(ROOT, "shared", "product", "product.json")
 TOOLS_DIR = "server/services/agent-tools/domains"
+LOCK = "server/services/agent-tools/agent-skills.lock"
 
 # ---------------------------------------------------------------- text helpers
 
@@ -464,21 +465,20 @@ def main():
         return
 
     app = os.path.abspath(args.app)
-    exported = os.path.join(app, "exports", "agent-skills", "product.json")
     source = "the product's tool definitions"
     tools = tools_from_source(app)
-    if os.path.exists(exported):
-        ex = json.load(open(exported, encoding="utf-8"))
-        names, mine = {t["name"] for t in ex.get("tools", [])}, {t["name"] for t in tools}
-        if names != mine:
-            sys.exit("exports/agent-skills/product.json and the tool definitions disagree:\n  only exported: %s\n  only in source: %s\nrun the product's exporter again (npm run export:agent-skills)" % (sorted(names - mine), sorted(mine - names)))
-        source = "the product's tool registry"
-    lock = os.path.join(app, "exports", "agent-skills", "tools.lock")
+    lock = os.path.join(app, LOCK)
     if os.path.exists(lock):
+        # The lock is written by the product from its real tool registry: this reader must agree with it.
         locked = {l.strip() for l in read(lock).splitlines() if l.strip() and not l.startswith("#")}
         mine = {t["name"] for t in tools}
         if locked != mine:
-            sys.exit("tools.lock and the tool definitions disagree:\n  only in lock: %s\n  only in source: %s\nrun npm run check:agent-skills -- --update in the product" % (sorted(locked - mine), sorted(mine - locked)))
+            sys.exit(
+                "the product's lock (%s) and the tool definitions disagree:\n  only in the lock: %s\n  only read from source: %s\n"
+                "If the lock is old, run `npm run check:agent-skills -- --update` in the product. If it is current, this script's reader misses a way tools are defined: fix tools_from_source."
+                % (LOCK, sorted(locked - mine), sorted(mine - locked))
+            )
+        source = "the product's tool definitions, checked against its registry lock"
 
     version, commit = versions(app, args.commit)
     product = {

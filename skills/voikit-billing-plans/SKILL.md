@@ -18,7 +18,7 @@ metadata:
 
 # Voikit plan and credit
 
-Owners see one unit: credit. Calls, chats, tests and AI work spend it. A plan opens sections of the panel and brings credit for its period; credit bought separately stays until used. Assistants read; every purchase is the owner's own act in the panel.
+Owners see one unit: credit. Calls, chats, tests and AI work spend it. A plan opens sections of the panel and brings credit for its period; credit can also be bought separately. Assistants read; every purchase is the owner's own act in the panel.
 
 Read `references/operating-rules.md` first. Tools: `references/tools-billing-plans.md`.
 
@@ -57,14 +57,14 @@ Read `references/operating-rules.md` first. Tools: `references/tools-billing-pla
 ### "My operator stopped answering"
 
 1. `diagnose` and `billing_get_balance` together.
-2. If the credit or the plan period ended: the operator no longer answers real calls and messages, but the panel and all data stay. After a plan's period there is a short grace before answering stops. Say what is true for this account from the tools, not from this paragraph.
+2. If the credit or the plan period ended: the operator no longer answers real calls and messages, but the panel and all data stay. Say what is true for this account from the tools (the plan, its period, the credit), not from this paragraph.
 3. Otherwise it is a routing fault -> `voikit-support`.
 
 ## Decision rules
 
 - The account's numbers come from the tools, every time. Prices, plan contents, the size of the gift credit and limits change; nothing in this skill is a number to quote.
-- A plan's own credit belongs to its period and does not carry over; separately bought credit does. Check the transactions before you tell an owner how much of each they have.
-- The free plan's gift credit is given once. Tests in the setup assistant use it; when it runs out the owner chooses a plan.
+- A plan's own credit belongs to its period, and separately bought credit is kept apart from it: read the balance and the transactions before you tell an owner how much they have and what happens to it at the end of the period. Do not assume.
+- A new account starts with gift credit. Tests in the setup assistant use it; when it runs out the owner chooses a plan.
 - Recommend spending less before spending more when the review shows waste: test runs in a loop, a campaign to a bad list, an operator that talks too long.
 - Team members do not see purchase prompts; buying is the account owner's. If you are talking to a team member, say who can buy.
 - A payment made in a gateway's test mode is not a real payment; do not count it.

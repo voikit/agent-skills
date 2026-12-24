@@ -33,7 +33,7 @@ When a release changed behaviour (not just added tools), also: correct the sente
 
 ## In the product repository
 
-The product keeps `exports/agent-skills/tools.lock`, the list of MCP tool names, and a check (`npm run check:agent-skills`) that fails when a tool was added, renamed or removed without updating the lock. Updating the lock is the moment to run the refresh here. The product's exporter (`npm run export:agent-skills`) writes `exports/agent-skills/product.json` from the real tool registry; when that file is present, the refresh checks its own reading of the source against it.
+The product keeps `server/services/agent-tools/agent-skills.lock`, the list of MCP tool names written from its real tool registry. `npm run check:agent-skills` compares the two, and the product's MCP tests fail when a tool was added, renamed or removed without updating the lock (`npm run check:agent-skills -- --update`). Updating the lock is the moment to run the refresh here; the refresh in turn stops when its own reading of the source disagrees with the lock. The product's notes for coding agents say the same, and add: a changed default or page gets its help card corrected in the same commit, because `search_help` answers from those cards.
 
 ## Without the product source
 

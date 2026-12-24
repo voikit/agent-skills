@@ -55,7 +55,7 @@ Prefer the product's own shortcuts over hand work: `business_intake` for anythin
 - Changes that only make things safer (pausing a campaign, cancelling a scheduled call) apply at once in every mode that can write.
 - Under full trust do not ask the owner to confirm account changes one by one: they apply, and the owner is told about the heavy ones. Still show customer-facing text first (rule 5), and still stop for anything that reaches a customer.
 - Before more than three changes, or any reorganisation, call `save_safe_point` and tell the owner its name. Restoring a safe point is the owner's act in the panel.
-- To undo: `revert_change`. Your own change from the last 24 hours reverts at once. Someone else's change, or an older one, is reverted by an autonomous or full-trust connection, and otherwise by the owner in the panel (the tool says so). To withdraw a waiting proposal: `cancel_change`. To see where things stand: `list_changes`.
+- To undo: `revert_change`. Your own change from the last 24 hours reverts at once. Someone else's change, or an older one, is normally the owner's to revert in the panel; the tool tells you when that is so (`needs_owner`). It refuses when something else changed the same thing since. To withdraw a waiting proposal: `cancel_change`. To see where things stand: `list_changes`.
 - Keep a short run log in the conversation: step, what, `change_id`, status.
 
 ## 5. The owner approves what customers hear
