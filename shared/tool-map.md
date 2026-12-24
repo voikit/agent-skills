@@ -1,6 +1,6 @@
 # Voikit MCP tools
 
-Generated 2026-11-16 from source definitions. 180 tools. Do not edit by hand.
+Generated 2026-12-24 from the product's tool definitions (product 5.7.0, c67aea64). 222 tools. Do not edit by hand.
 
 A connection only sees the tools its role, sections, approval mode and plan allow;
 `capabilities` is the truth for one connection.
@@ -36,10 +36,15 @@ A connection only sees the tools its role, sections, approval mode and plan allo
 | Tool | Kind | Risk | Notes | What it is |
 |---|---|---|---|---|
 | `agents_add_rule` | write | low |  | Add an operator rule |
+| `agents_autotest_apply` | write | medium |  | Apply automatic test fixes |
+| `agents_autotest_plan` | read |  |  | Automatic test plan |
+| `agents_autotest_result` | read |  |  | Automatic test result |
+| `agents_autotest_run` | write | low |  | Run an automatic test |
 | `agents_create` | write | medium |  | Create an operator |
 | `agents_create_from_template` | write | medium |  | Create an operator from a template |
 | `agents_edit_prompt` | write | medium |  | Edit the system prompt |
 | `agents_get` | read |  |  | Operator details |
+| `agents_get_summary_profile` | read |  |  | Call summary pattern |
 | `agents_list` | read |  |  | AI operators |
 | `agents_list_knowledge` | read |  |  | Knowledge items |
 | `agents_list_models` | read |  |  | Allowed AI models |
@@ -47,10 +52,13 @@ A connection only sees the tools its role, sections, approval mode and plan allo
 | `agents_list_voices` | read |  |  | Available voices |
 | `agents_retire` | write | high |  | Retire an operator |
 | `agents_set_active` | write | medium |  | Switch an operator on / off |
+| `agents_set_call_flows` | write | medium |  | Flows inside a call |
 | `agents_set_departments` | write | medium |  | Smart-reception departments |
 | `agents_set_greeting` | write | low |  | Operator greeting |
 | `agents_set_name` | write | low |  | Operator name |
+| `agents_set_summary_profile` | write | low |  | Set the call summary pattern |
 | `agents_set_transfer` | write | medium |  | Transfer to a colleague |
+| `agents_set_transfer_colleagues` | write | medium |  | Transfer to call-center colleagues |
 | `agents_update` | write | medium |  | Update an operator |
 
 ## billing
@@ -59,6 +67,7 @@ A connection only sees the tools its role, sections, approval mode and plan allo
 |---|---|---|---|---|
 | `billing_get_balance` | read |  |  | Credit & plan |
 | `billing_list_transactions` | read |  |  | Credit transactions |
+| `billing_plan_advice` | read |  |  | Plan for this account |
 
 ## callcenter
 
@@ -73,7 +82,9 @@ A connection only sees the tools its role, sections, approval mode and plan allo
 | `callcenter_create_ring_group` | write | medium |  | Create a ring group |
 | `callcenter_get_config` | read |  |  | Call-center configuration |
 | `callcenter_get_status` | read |  |  | Phone system status |
+| `callcenter_list_colleagues` | read |  |  | Colleagues and departments to transfer to |
 | `callcenter_remove_holiday` | write | medium |  | Remove a holiday |
+| `callcenter_set_colleague_job` | write | low |  | A colleague's role and job description |
 | `callcenter_set_destination` | write | high |  | Destination in / after hours |
 | `callcenter_set_hours` | write | medium |  | Change business hours |
 | `callcenter_set_queue_members` | write | medium |  | Queue members |
@@ -82,8 +93,21 @@ A connection only sees the tools its role, sections, approval mode and plan allo
 | `callcenter_update_queue` | write | medium |  | Update a queue |
 | `callcenter_update_ring_group` | write | medium |  | Update a ring group |
 | `calls_list` | read |  |  | Recent calls |
+| `calls_set_caller` | write | low |  | Say who called |
 | `numbers_list` | read |  |  | Phone numbers |
+| `numbers_remove_shared_line` | write | medium |  | Remove a diverted line |
 | `numbers_set_route` | write | high |  | Where a number's calls go |
+| `numbers_set_shared_line` | write | low |  | Set a diverted line |
+| `numbers_shared_lines` | read |  |  | Diverted lines |
+| `phone_system_connect` | write | medium |  | Connect a phone system |
+| `phone_system_diagnose` | read |  |  | Diagnose transfers to phone-system extensions |
+| `phone_system_extensions_set` | write | medium |  | Phone-system extensions for call transfer |
+| `phone_system_guide` | read |  |  | Phone system set-up guide |
+| `phone_system_options` | read |  |  | Phone system options |
+| `phone_system_remove` | write | high |  | Remove a phone system |
+| `phone_system_test_extension` | write | low |  | Test one phone-system extension |
+| `phone_system_update` | write | medium |  | Change a phone system |
+| `phone_systems_list` | read |  |  | Connected phone systems |
 
 ## campaigns
 
@@ -149,21 +173,32 @@ A connection only sees the tools its role, sections, approval mode and plan allo
 |---|---|---|---|---|
 | `crm_add_comment` | write | low |  | Add a note to a task |
 | `crm_cancel_ai_call` | write | low | risk reducer | Cancel a scheduled call |
+| `crm_claim_task` | write | low |  | Take an unowned task |
 | `crm_close_task` | write | low |  | Close a task |
+| `crm_contact_history` | read |  |  | Contact 360 degrees history |
 | `crm_create_customer` | write | low |  | Create a customer |
 | `crm_create_task` | write | low |  | Create a CRM task |
+| `crm_enroll_sequence` | write | medium |  | Start a follow-up sequence |
+| `crm_field_catalog` | read |  |  | CRM fields |
 | `crm_get_customer` | read |  |  | Customer file |
 | `crm_get_task` | read |  |  | Task detail |
+| `crm_list_automations` | read |  |  | Automations and sequences |
 | `crm_list_customers` | read |  |  | Customers |
 | `crm_list_pipelines` | read |  |  | Pipelines & stages |
 | `crm_list_tasks` | read |  |  | CRM tasks |
 | `crm_move_task` | write | low |  | Move a task to a stage |
 | `crm_reopen_task` | write | low |  | Reopen a task |
+| `crm_sales_report` | read |  |  | Sales report |
 | `crm_schedule_ai_call` | write | medium | always owner-approved, reaches customers | Schedule an AI follow-up call |
+| `crm_search_contacts` | read |  |  | Search contacts |
+| `crm_send_sms` | write | medium |  | Text a contact |
 | `crm_set_assignees` | write | medium |  | Set a task's assignees |
 | `crm_set_followup_agent` | write | low |  | Follow-up agent per task type |
 | `crm_task_by_code` | read |  |  | Task by tracking code |
+| `crm_transfer_task` | write | medium |  | Pass a task on (person, AI operator or department) |
+| `crm_update_contact` | write | low |  | Update a contact |
 | `crm_update_task` | write | low |  | Update a task |
+| `team_bot_status` | read |  |  | Team bot status |
 
 ## flows
 
@@ -193,6 +228,8 @@ A connection only sees the tools its role, sections, approval mode and plan allo
 
 | Tool | Kind | Risk | Notes | What it is |
 |---|---|---|---|---|
+| `audio_intake_findings` | read |  |  | Learning-from-audio findings |
+| `audio_intake_status` | read |  |  | Learning-from-audio status |
 | `business_intake` | write | low |  | Take in what the owner says about the business |
 | `business_profile_get` | read |  |  | Business profile |
 | `knowledge_add_qa` | write | low |  | Add a Q&A |
@@ -221,10 +258,13 @@ A connection only sees the tools its role, sections, approval mode and plan allo
 | `memory_learn_fact` | write | low |  | Remember a business fact |
 | `memory_remove_rule` | write | medium |  | Remove a business rule |
 | `memory_rollback` | write | medium |  | Restore a business memory version |
+| `memory_set_decisions` | write | low |  | What the assistants may decide |
 | `memory_set_policies` | write | medium |  | Several business policies at once |
 | `memory_set_policy` | write | medium |  | A business policy |
 | `memory_set_rule` | write | medium |  | Add or change a business rule |
 | `memory_set_rules` | write | medium |  | Several business rules at once |
+| `memory_set_scope` | write | low |  | What the business does |
+| `memory_set_style` | write | low |  | How the business talks |
 | `memory_versions` | read |  |  | Business memory history |
 
 ## reports
@@ -247,6 +287,8 @@ A connection only sees the tools its role, sections, approval mode and plan allo
 
 | Tool | Kind | Risk | Notes | What it is |
 |---|---|---|---|---|
+| `sms_library_import` | write | low |  | Import ready-made SMS templates |
+| `sms_library_list` | read |  |  | Voikit's ready-made SMS templates |
 | `sms_list` | read |  |  | Sent SMS |
 | `sms_send` | write | medium | always owner-approved, reaches customers | Send an SMS |
 

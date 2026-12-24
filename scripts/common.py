@@ -4,48 +4,50 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILLS_DIR = os.path.join(ROOT, "skills")
 
-# shared/<file>  -> copied into skills/<skill>/references/<file>
-# templates/<file> -> copied into skills/<skill>/assets/<file>
-# shared/scripts/<file> -> copied into skills/<skill>/scripts/<file>
-# "*" means every skill.
-SYNC_MAP = {
+# shared/<file>            -> copied into skills/<skill>/references/<file>
+# shared/generated/<file>  -> the same (built by scripts/generate_references.py)
+# templates/<file>         -> copied into skills/<skill>/assets/<file>
+# shared/scripts/<file>    -> copied into skills/<skill>/scripts/<file>
+# "*" means every skill. Skills are named without the "voikit-" prefix here.
+# Every skill also gets its own references/tools-<area>.md (see tools_targets).
+_PANEL = [
+    "mcp", "onboarding", "ai-agents", "knowledge-base", "call-center", "phone-systems", "crm-followups",
+    "crm-contacts", "sms", "conversations", "campaigns", "billing-plans", "support",
+    "premium-onboarding", "premium-scenario-design", "premium-handover",
+]
+_SYNC = {
     "shared/operating-rules.md": ("references", "*"),
-    "shared/answering-modes.md": (
-        "references",
-        [
-            "voikit-onboarding",
-            "voikit-call-center",
-            "voikit-industry-playbooks",
-            "voikit-premium-scenario-design",
-        ],
-    ),
-    "shared/panel-only.md": (
-        "references",
-        [
-            "voikit-mcp",
-            "voikit-onboarding",
-            "voikit-call-center",
-            "voikit-conversations",
-            "voikit-support",
-            "voikit-premium-onboarding",
-            "voikit-premium-scenario-design",
-        ],
-    ),
-    "shared/scripts/text_check.py": (
-        "scripts",
-        ["voikit-ai-agents", "voikit-business-memory", "voikit-instagram-automation"],
-    ),
-    "templates/business-brief.md": (
-        "assets",
-        ["voikit-onboarding", "voikit-premium-onboarding", "voikit-premium-intake"],
-    ),
-    "templates/proposal.md": ("assets", ["voikit-premium-scenario-design"]),
-    "templates/handover.md": ("assets", ["voikit-premium-handover"]),
-    "templates/golive-checklist.md": (
-        "assets",
-        ["voikit-qa-testing", "voikit-onboarding", "voikit-premium-handover"],
-    ),
+    "shared/answering-modes.md": ("references", ["onboarding", "call-center", "industry-playbooks", "premium-scenario-design"]),
+    "shared/panel-only.md": ("references", _PANEL),
+    "shared/troubleshooting.md": ("references", ["support", "mcp", "qa-testing", "premium-hypercare"]),
+    "shared/intent-map.md": ("references", ["mcp", "support"]),
+    "shared/generated/panel-map.md": ("references", _PANEL),
+    "shared/generated/connection.md": ("references", ["mcp"]),
+    "shared/generated/operator-settings.md": ("references", ["ai-agents"]),
+    "shared/generated/operator-templates.md": ("references", ["ai-agents", "crm-followups", "premium-scenario-design"]),
+    "shared/generated/setup-scenarios.md": ("references", ["onboarding", "industry-playbooks", "premium-scenario-design"]),
+    "shared/generated/smart-defaults.md": ("references", ["onboarding", "industry-playbooks", "premium-scenario-design"]),
+    "shared/generated/campaign-stages.md": ("references", ["campaigns"]),
+    "shared/scripts/text_check.py": ("scripts", ["ai-agents", "business-memory", "instagram-automation", "sms"]),
+    "templates/business-brief.md": ("assets", ["onboarding", "premium-onboarding", "premium-intake"]),
+    "templates/proposal.md": ("assets", ["premium-scenario-design"]),
+    "templates/handover.md": ("assets", ["premium-handover"]),
+    "templates/golive-checklist.md": ("assets", ["qa-testing", "onboarding", "premium-handover"]),
 }
+SYNC_MAP = {src: (sub, who if who == "*" else ["voikit-" + w for w in who]) for src, (sub, who) in _SYNC.items()}
+
+
+def area(skill):
+    """voikit-call-center -> call-center (used in per-skill file names)."""
+    return skill[len("voikit-") :] if skill.startswith("voikit-") else skill
+
+
+def tools_targets():
+    """(source, destination) of each skill's own generated tool reference."""
+    for skill in skill_names():
+        src = os.path.join(ROOT, "shared", "generated", f"tools-{area(skill)}.md")
+        if os.path.exists(src):
+            yield os.path.relpath(src, ROOT), os.path.join(SKILLS_DIR, skill, "references", f"tools-{area(skill)}.md")
 
 
 def skill_names():

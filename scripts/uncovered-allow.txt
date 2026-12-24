@@ -1,0 +1,3 @@
+# Voikit tools that no skill names, each with the reason.
+# One per line:  tool_name => why no skill needs to name it.
+# The lint fails for a tool that is neither named by a skill nor listed here.
