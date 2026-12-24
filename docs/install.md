@@ -59,7 +59,7 @@ The upload pages accept a zip with exactly one folder and exactly one `SKILL.md`
 
 ## Part 2 - the Voikit connector
 
-The connector address is the address you sign in to Voikit with, plus `/mcp`: `https://voikit.ai/mcp` or `https://voikit.com/mcp`. The panel page **Tools > AI agents (MCP)** shows your exact address.
+The connector address is `https://voikit.ai/mcp`, the same for every account. If you normally open the panel on another Voikit address, you sign in once more on voikit.ai while connecting; that happens only once. The panel page **Tools > AI agents (MCP)** shows the address and a ready command for each client.
 
 You do not have to follow the steps below by hand: with the skill installed, say "Connect my Voikit account" and the assistant guides you.
 
