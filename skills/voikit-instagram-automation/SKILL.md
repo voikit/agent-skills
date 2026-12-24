@@ -11,7 +11,7 @@ description: >-
 license: Apache-2.0
 compatibility: Needs the Voikit MCP server connected with the Conversations and Knowledge base sections on, and an Instagram account connected in the panel (see voikit-mcp).
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   tier: core
 ---
 
@@ -19,7 +19,7 @@ metadata:
 
 Rules watch comments, live comments and story answers on a connected Instagram account and respond with a private direct message, a short public reply, or by hiding the comment. Leads are scored from their conversations, and products can be sent as cards.
 
-Read `references/operating-rules.md` first.
+Read `references/operating-rules.md` first. Tools: `references/tools-instagram-automation.md`.
 
 ## Use it when / hand off when
 
@@ -51,7 +51,7 @@ Read `references/operating-rules.md` first.
 
 ### Showcases
 
-`showcases_list`, then `showcases_create` from knowledge products (`knowledge_list_products` for ids and categories). `showcases_send` puts the cards into a conversation, only while that customer's reply window is open, and always with the owner's approval.
+`showcases_list`, then `showcases_create` from knowledge products (`knowledge_list_products` for ids and categories); change one with `showcases_update`, remove one with `showcases_delete` (always approved by the owner). `showcases_send` puts the cards into a conversation, only while that customer's reply window is open, and always with the owner's approval.
 
 ### Leads
 
@@ -72,7 +72,9 @@ Read `references/operating-rules.md` first.
 - Narrow triggers beat broad ones. A rule on every comment of every post will message people who did not ask.
 - One keyword, one promise: if the comment says PRICE, the message gives the price or the way to get it, nothing else.
 - Hide only abuse and spam, by a rule the owner approved; never hide criticism.
-- Hot leads go to a person quickly: assign the conversation and create the CRM task.
+- Hot leads go to a person quickly: assign the conversation and create the CRM task, or pass the lead's task on with a note (`voikit-crm-followups`).
+- A rule that messages customers, a showcase sent to a customer and a reply approved from the review list wait for the owner in every approval mode, full trust included.
+- Voikit's smart defaults propose lead scoring, reminders and follow-up settings for the kind of business (`settings_smart_defaults_get`): start from them.
 
 ## Show the owner
 
@@ -92,5 +94,6 @@ For a rule: trigger, where it applies, each message variant word for word, the p
 
 ## References
 
-- `references/operating-rules.md`
+- `references/operating-rules.md` - rules for every Voikit skill
+- `references/tools-instagram-automation.md` - the tools of this guide
 - `scripts/text_check.py` - optional pre-check of message texts

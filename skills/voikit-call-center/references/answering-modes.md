@@ -2,7 +2,7 @@
 
 # The six answering modes
 
-"Who answers the phone first" is the most important decision of a Voikit setup. Voikit's built-in setup offers these six modes; use the same names with the owner.
+"Who answers the phone first" is the most important decision of a Voikit setup. Voikit's built-in setup offers these six modes; use the same names with the owner. The ready designs for kinds of business (`references/setup-scenarios.md` when present) are each one of these modes plus defaults.
 
 | Mode | During business hours | After hours and holidays | Nobody answered | Needs colleagues? |
 |---|---|---|---|---|
@@ -29,12 +29,24 @@
 - The standard structure is: phone number -> a business-hours table -> in hours: ring group / menu / AI operator; after hours and holidays: AI operator; nobody answered: AI operator.
 - Ring group or queue: team size alone does not decide. A ring group (colleagues ring together or in turn, first to answer gets the call) fits most businesses. A queue (callers wait in line) is for many simultaneous calls: a menu branch with three or more colleagues, or a very large team.
 - Useful defaults: ring colleagues about 20 seconds (30 in mode 6) before the AI operator answers; queue wait about 90 seconds. Most callers hang up after half a minute of ringing.
-- A colleague's mobile rings only after it is verified in the panel. Until then calls skip it.
+- A colleague's mobile rings only after it is verified in the panel. Until then calls skip it. A desk phone behind the business's own connected phone system rings without that step (skill `voikit-phone-systems`).
+- After hours every mode is one of three: the AI operator answers fully, the AI operator answers and takes a message, or voicemail only. Say which.
+- Mode 6 with business hours set to around the clock means the AI operator never answers: change the hours or the mode.
 - "If nobody answers" must never be empty: an empty fallback ends the call.
 - Online shops, schools and restaurants usually want the AI operator to answer fully after hours, not only take a message: evenings and weekends are when their customers call.
 
+## Connecting callers to people, inside every mode
+
+In modes 2 and 5 the AI operator decides when and to whom a caller is connected. Three ways, set on the operator (skill `voikit-ai-agents`):
+
+- one fixed number;
+- colleagues or departments of the call center, ringing together or one after another;
+- the best fit: the operator reads each colleague's role and job description and chooses. This needs good job descriptions; write them first.
+
+Whichever way: outside the hours the owner allows transfers, the operator takes a message (a CRM task) or says nobody is available; when the colleague does not answer, the operator comes back to the caller.
+
 ## What an assistant can build and what it cannot
 
-Through the tools: business hours and holidays of an existing hours table, destinations in hours / after hours / on holidays, ring groups, queues and their members, voicemail notices, recording, the operator's transfer number, and the departments of smart reception (mode 5).
+Through the tools: business hours and holidays of an existing hours table, destinations in hours / after hours / on holidays, ring groups, queues and their members, voicemail notices, recording on or off, where a number's calls go, the operator's transfer (a number, colleagues, the best fit), each colleague's job description, the departments of smart reception (mode 5), connecting the business's own phone system and its desk phones, and a diverted line.
 
-Only in the panel (or with Voikit's built-in assistant): creating the first phone setup and its hours table, colleague phone users and verifying their mobiles, the phone menu of mode 4, and buying or connecting a phone number.
+Only in the panel (or with Voikit's built-in assistant): creating the first phone setup and its hours table, colleague phone users and verifying their mobiles, the phone menu of mode 4, and buying a phone number.

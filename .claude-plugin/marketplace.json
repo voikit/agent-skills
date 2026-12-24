@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "voikit",
-      "description": "Skills that set up and run a Voikit account: AI operators, knowledge base, call center, CRM follow-ups, messaging, testing, reviews, and done-for-you Premium deployment.",
+      "description": "Skills that set up and run a Voikit account: AI operators, knowledge base and business rules, call center, your own phone system, call summaries, CRM, SMS, messaging, testing, reviews, and done-for-you Premium deployment.",
       "source": "./",
       "category": "productivity",
       "homepage": "https://github.com/voikit/agent-skills"

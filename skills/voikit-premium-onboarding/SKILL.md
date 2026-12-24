@@ -12,7 +12,7 @@ description: >-
 license: Apache-2.0
 compatibility: Needs the Voikit MCP server connected to the customer's account through a connection the customer created (see voikit-mcp).
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   tier: premium
 ---
 
@@ -20,11 +20,11 @@ metadata:
 
 In the Premium plan the customer does not configure anything: a deployment lead designs the best setup for the business and builds it, from very little input. You are the lead's assistant. The lead is the person you talk to; the owner is the customer whose account you work on.
 
-Read `references/operating-rules.md` first. Every rule there applies, with these additions.
+Read `references/operating-rules.md` first. Every rule there applies, with these additions. Tools: `references/tools-premium-onboarding.md`.
 
 ## Ground rules of a deployment
 
-- **Access.** You work through a normal connection the owner created for the deployment under AI agents (MCP) in their panel, with the role and sections the job needs. Recommend "propose, you approve" at the start, so the owner sees every change. Never use the owner's password or session.
+- **Access.** You work through a normal connection the owner created for the deployment under AI agents (MCP) in their panel, with the role and sections the job needs. Recommend "propose, you approve" at the start, so the owner sees every change. An owner who wants the build done without approving each step can give the connection full trust for a set time; even then every text customers hear is shown to them first, and nothing is sent to a customer without their yes. Never use the owner's password or session.
 - **Reasons.** Every `reason` starts with "Premium deployment, step N:" in the owner's language, so the activity log reads as a story of the deployment.
 - **Twelve questions.** The owner answers the eight questions of the brief and at most four gap questions in the whole deployment. Everything else is found, or set to a labelled default.
 - **Proposal before build.** Nothing customer-facing is built before the owner approved the written proposal.
@@ -42,9 +42,9 @@ Days are working days from activation (D0). The targets are defaults; the custom
 | 3. Intake and discovery | D1-D2 | Website and pages read, owner's words filed, gaps listed | `voikit-premium-intake` | Business model, at most four gap questions |
 | 4. Scenario design | D2 | Answering mode, operators, knowledge plan, CRM, channels | `voikit-premium-scenario-design` | Written proposal |
 | 5. Owner approval | D3 | Ten-minute call or written yes; edits folded in | `voikit-premium-scenario-design` | Approved proposal, versioned |
-| 6. Build | D3-D4 | Operators, knowledge, charter, call center, CRM follow-ups, booking, channels | area skills, in the order of `voikit-onboarding` | Configured account, logged changes |
-| 7. Test | D4-D5 | Answer tests, at least ten persona calls, fixes, retest | `voikit-qa-testing` | Scored checklist |
-| 8. Number | D5-D6 | Owner gets or connects the number in the panel; route it; one real call | `voikit-call-center` | Live number |
+| 6. Build | D3-D4 | Operators, knowledge, charter, call center and transfers, summaries, SMS templates, CRM follow-ups, booking, channels | area skills, in the order of `voikit-onboarding` | Configured account, logged changes |
+| 7. Test | D4-D5 | Answer tests, the automatic operator test, fixes, retest; then real calls | `voikit-qa-testing` | Scored checklist |
+| 8. Line | D5-D6 | A Voikit number (the owner buys and activates it), the customer's own phone system on a trunk, or a diverted line; route it; real calls | `voikit-call-center`, `voikit-phone-systems` | Live line |
 | 9. Handover | D6-D7 | 45-minute session, handover document | `voikit-premium-handover` | Signed-off go-live |
 | 10. Hypercare | D8-D37 | Daily review in week one, week-one report, day-30 review | `voikit-premium-hypercare` | Two reports, fixes applied |
 | 11. Success | Monthly | Review, learnings, relevant new features | `voikit-premium-hypercare` | Monthly report |
@@ -61,7 +61,7 @@ Targets to hold yourself to: proposal within two working days of the brief, firs
 
 ## Build order inside step 6
 
-Profile and smart defaults -> operators from templates -> knowledge (site, folders, twenty questions, products, store connector) -> charter (hard rules, policies, tone) -> call center (hours, holidays, groups, destinations) -> CRM follow-up operators -> booking -> channels and forms. Panel-only items (`references/panel-only.md`) are collected into one list for the owner at the start, not asked one at a time.
+Profile and smart defaults -> operators from templates -> knowledge (site, folders, twenty questions, products, store connector; learning from audio when the customer has recordings) -> charter (hard rules, policies, tone, decision rights, scope) -> call center (hours, holidays, groups, destinations, colleagues' job descriptions) -> transfers (to whom, in which way, when) -> summary pattern and the fields that go to the CRM -> SMS templates -> CRM follow-up operators and the team's messenger bot -> booking -> channels and forms. Panel-only items (`references/panel-only.md`) are collected into one list for the owner at the start, not asked one at a time.
 
 ## Decision rules
 
@@ -69,6 +69,8 @@ Profile and smart defaults -> operators from templates -> knowledge (site, folde
 - Customer-facing text is approved by the owner even when the connection's mode would apply it.
 - If the owner's choice needs colleagues and none are listed, say what will be built instead and why (`references/panel-only.md` covers who adds colleagues).
 - A step that slips is reported with its cause the same day; do not compress testing to recover time.
+- A customer with an office phone system: bring their technician into the kickoff; the trunk needs that person twice (settings, then desk phones), and waiting for them is the usual cause of a late go-live.
+- The plan is already Premium; never discuss prices or other plans with the customer from memory (`voikit-billing-plans`).
 - Everything you build must be explainable in one sentence: the owner will later ask Voikit's built-in assistant why it is so.
 
 ## Show the lead
@@ -84,5 +86,7 @@ The status card: customer, step N of 11, day count against target, done / waitin
 
 ## References
 
-- `references/operating-rules.md`, `references/panel-only.md`
+- `references/operating-rules.md` - rules for every Voikit skill
+- `references/tools-premium-onboarding.md` - the tools of this guide
+- `references/panel-only.md`, `references/panel-map.md` - what the owner does in the panel, and where
 - `assets/business-brief.md`

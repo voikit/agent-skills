@@ -1,7 +1,7 @@
 {
   "name": "voikit",
-  "description": "Skills that set up and run a Voikit account through the Voikit MCP server: connect and change safely, onboarding, AI operators, knowledge base, business charter, call center, CRM follow-ups, conversations, Instagram automation, flows and forms, appointments, campaigns, go-live testing, reviews, support, industry playbooks, and done-for-you Premium deployment.",
-  "version": "0.1.1",
+  "description": "Skills that set up and run a Voikit account through the Voikit MCP server: connect and change safely, onboarding, AI operators, knowledge base, business charter, call center, the business's own phone system, call summaries, CRM tasks and contacts, SMS, conversations, Instagram automation, flows and forms, appointments, campaigns, testing, reviews, plan and credit, support, industry playbooks, and done-for-you Premium deployment.",
+  "version": "0.2.0",
   "author": {
     "name": "Voikit",
     "url": "https://voikit.ai"
@@ -15,5 +15,13 @@
       "url": "https://voikit.ai/mcp"
     }
   },
-  "keywords": ["voikit", "mcp", "voice-ai", "ai-receptionist", "call-center", "crm", "agent-skills"]
+  "keywords": [
+    "voikit",
+    "mcp",
+    "voice-ai",
+    "ai-receptionist",
+    "call-center",
+    "crm",
+    "agent-skills"
+  ]
 }
