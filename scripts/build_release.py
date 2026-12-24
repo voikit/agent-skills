@@ -104,6 +104,16 @@ def build_bundle(names, version):
                         fail(f"two skills carry a different {key}")
         for key in sorted(seen):
             add_text(zf, "voikit/" + key, seen[key], 0o755 if key.endswith(".py") else 0o644)
+    # Every file a guide points to must be inside the zip: the one-file skill may have no web access.
+    have = set(seen) | {"SKILL.md"}
+    texts = dict(seen)
+    texts["SKILL.md"] = bundle_skill_md(version)
+    for key, text in sorted(texts.items()):
+        if not key.endswith(".md"):
+            continue
+        for rel in sorted(set(re.findall(r"`((?:references|assets|scripts)/[A-Za-z0-9._-]+\.[a-z]+)`", text))):
+            if rel not in have and rel != "references/voikit-something.md":  # the placeholder name in the router
+                fail(f"voikit.zip: {key} points to {rel}, which is not in the zip")
     return path
 
 

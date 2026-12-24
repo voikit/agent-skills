@@ -12,7 +12,7 @@ description: >-
 license: Apache-2.0
 compatibility: Needs the Voikit MCP server connected to the customer's account with the Reports, Call center and Knowledge base sections on (see voikit-mcp).
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   tier: premium
 ---
 
@@ -20,7 +20,7 @@ metadata:
 
 The first thirty days decide whether the customer trusts the setup. You look every day so that they do not have to, and you fix small things before they become complaints.
 
-Read `references/operating-rules.md` first. The method of a review is the skill `voikit-reviews`; this skill adds the cadence, the targets and the reports of a Premium deployment.
+Read `references/operating-rules.md` first. The method of a review is the skill `voikit-reviews`; this skill adds the cadence, the targets and the reports of a Premium deployment. Tools: `references/tools-premium-hypercare.md`.
 
 ## Use it when / hand off when
 
@@ -42,9 +42,10 @@ Read `references/operating-rules.md` first. The method of a review is the skill 
 1. `reports_summary` for one day, `diagnose`.
 2. `calls_list`: every unanswered call has a cause; find the pattern.
 3. `learning_list_findings` and `memory_feedback`: what the AI could not answer, what the owner corrected, any breach of a hard rule.
-4. `crm_list_tasks` overdue and unassigned; `conversations_list` unread.
+4. `crm_list_tasks` overdue and unassigned; `conversations_list` unread; `team_bot_status` with the day's numbers when the team works from its messenger bot.
 5. `list_changes` with `all_sources`: what the owner or their team changed since yesterday. A setting the owner changed is their choice: do not change it back; ask if it looks like a mistake.
-6. Propose fixes. Knowledge gaps and board hygiene first; routing and operator changes only with the lead's yes and the owner's approval.
+6. Propose fixes. Knowledge gaps and board hygiene first; routing and operator changes only with the lead's yes and the owner's approval. After a change to an operator's prompt, rules or knowledge, run the automatic test again and compare with `agents_autotest_result` (it spends the customer's credit: the lead decides).
+7. Once a week: `crm_sales_report`, and the calls of a diverted line whose caller is unknown (`numbers_shared_lines`).
 
 A breach of a hard rule is handled the same day: find the call, the cause, the fix, and tell the lead before the owner hears it from a customer.
 
@@ -57,6 +58,7 @@ A breach of a hard rule is handled the same day: find the call, the cause, the f
 | Settings the owner had to correct in thirty days | Fewer than 15 in 100 of the ones we set |
 | Calls lost with no message taken | Trending to zero |
 | Owner's rating at handover and at day 30 | 4.5 of 5 or better |
+| Automatic test of each operator | No serious mistake; score not below the go-live run |
 
 Measure what the tools show; where a target cannot be measured from the account, say so instead of estimating.
 
@@ -89,4 +91,6 @@ Daily: date, calls and how many were lost, top issue and its cause, fixes propos
 
 ## References
 
-- `references/operating-rules.md`
+- `references/operating-rules.md` - rules for every Voikit skill
+- `references/tools-premium-hypercare.md` - the tools of this guide
+- `references/troubleshooting.md` - symptom, read, cause, fix

@@ -13,7 +13,7 @@ description: >-
 license: Apache-2.0
 compatibility: Needs the Voikit MCP server connected to apply a layout; can be used without it to plan (see voikit-mcp).
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   tier: core
 ---
 
@@ -21,12 +21,12 @@ metadata:
 
 A playbook is a starting layout, not a script. Voikit itself fits the panel to the kind of business (smart defaults); the playbook tells you what to expect, what to check and what to ask.
 
-Read `references/operating-rules.md` first. Answering modes are in `references/answering-modes.md`.
+Read `references/operating-rules.md` first. Answering modes are in `references/answering-modes.md`. Voikit's own ready designs are in `references/setup-scenarios.md`, and what it fits per kind of business in `references/smart-defaults.md`. Tools: `references/tools-industry-playbooks.md`.
 
 ## How to use a playbook
 
 1. `settings_smart_defaults_get`: the kind of business Voikit recorded, team, hours, booking, price policy, and every setting with its recommended value and why. If the kind of business is wrong, fix it first with `settings_business_profile_set`; everything else follows from it.
-2. Pick the nearest playbook below. Compare its "typical business" with the real one and note every difference (bigger team, open at night, no booking).
+2. Pick the nearest playbook below, and the nearest of Voikit's ready designs (`references/setup-scenarios.md`): the design gives the answering mode and defaults, the playbook gives the judgement. Compare the "typical business" with the real one and note every difference (bigger team, open at night, no booking).
 3. Present the layout to the owner as a proposal with every default labelled. Ask only the gap questions.
 4. Build with the area skills, in the order of `voikit-onboarding`.
 5. Sample red lines are suggestions for the owner to accept, edit or drop. They become rules only in the owner's words.
@@ -40,7 +40,7 @@ Mode numbers refer to the six answering modes.
 - Operators: reception; appointment confirmation calls before the visit.
 - Knowledge: services, price ranges, accepted insurers, practitioners and days, address and parking, preparation before a visit.
 - Sample red lines: no diagnosis, no reading of test results, no medication advice; emergencies go to the emergency number at once; no other patient's information; price ranges only before examination; no promise of treatment results.
-- Check: prices "approximate only"; recording announced; two-step verification on. Regulated field.
+- Check: prices "approximate only"; callers are told that calls are recorded; two-step verification on. Regulated field.
 - Ask: which practitioners on which days; which insurers; what counts as urgent.
 
 ### Online shop
@@ -56,7 +56,7 @@ Mode numbers refer to the six answering modes.
 - Operators: reception that identifies existing customer, new customer, finance or supplier, takes company, person, subject and urgency, and states the response time.
 - Knowledge: products and plans, the response-time commitment, a technical guide for the five most common problems.
 - Sample red lines: no project price or contract promise; no fix or delivery time without the technical team; response time only as committed; calls for the chief executive end in a message.
-- Check: every department has numbers and a "connect when" sentence; two boards (sales, support); recording on and announced.
+- Check: every colleague has a role and a job description the operator can choose by; two boards (sales, support); callers are told that calls are recorded.
 - Ask: departments and who is in each; the response time you commit to; what is an outage.
 
 ### School and training centre
@@ -80,7 +80,7 @@ Mode numbers refer to the six answering modes.
 - Operators: reservations and information.
 - Knowledge: menu with prices, hours, delivery area and fee, allergens as recorded.
 - Sample red lines: no firm table or dish availability; no exact courier time; allergy questions only from recorded facts, otherwise "we will check with the kitchen"; events and group bookings go to a person.
-- Check: weekend days are working days; the break between shifts is in the charter; recording set as the owner wants.
+- Check: weekend days are working days; the break between shifts is in the charter; the owner knows calls are recorded unless they switch it off.
 - Ask: capacity rules; delivery area; who confirms reservations.
 
 ### Field service (repairs, installation, maintenance)
@@ -99,6 +99,23 @@ Mode numbers refer to the six answering modes.
 - Check: menu of five options at most with key 0 to the AI operator; busy departments have a queue whose wait ends at the AI operator; two boards; formal tone.
 - Ask: departments, members and hours; which department takes unclear calls.
 
+## After the call, by kind of business
+
+What makes a setup useful the day after go-live: the right facts on every call record, the right texts, the right follow-up. Starting points; confirm each with the owner.
+
+| Kind of business | Facts to take out of each call (`voikit-call-summaries`) | SMS template pack (`voikit-sms`) | Follow-up operators (`voikit-crm-followups`) | Connect callers by (`voikit-ai-agents`) |
+|---|---|---|---|---|
+| Clinic and health practice | Practitioner asked for, wish in general words, preferred time | appointments | Appointment confirmation, missed-appointment follow-up | The front desk, together |
+| Online shop | Order number, product, the issue | orders | Order status, unfinished-order follow-up | Best fit (orders, returns, wholesale) |
+| B2B and software company | Company, the caller's role, subject, urgency | support | Call-back follow-up, after-service follow-up | Best fit by job description |
+| School and training centre | Course, level, the learner's age band as said | basic | Unfinished-registration follow-up | The registrar, then finance |
+| Real-estate agency | Buy, rent or lease; area; budget; size | basic | Lead qualification, sales follow-up | The agent for that kind of deal |
+| Restaurant and cafe | Date, time, party size, occasion | appointments | - | The floor manager |
+| Field service | The problem, exact address, device or model, suitable time | support | After-service follow-up | The dispatcher |
+| Company with several departments | Department, subject | basic | Call-back follow-up | Best fit, or the menu's departments |
+
+Personal details (an address, a second phone) are marked sensitive in the summary pattern unless the whole team needs them. Health, legal and financial details are never extracted beyond what is needed to book or call back.
+
 ## Other kinds of business
 
 - Legal, financial and insurance services: follow the clinic pattern for consultations; regulated; no advice, no rates, no promised outcomes.
@@ -115,3 +132,5 @@ Mode numbers refer to the six answering modes.
 ## References
 
 - `references/operating-rules.md`, `references/answering-modes.md`
+- `references/setup-scenarios.md`, `references/smart-defaults.md` - Voikit's ready designs and what it fits per kind of business
+- `references/tools-industry-playbooks.md` - the tools of this guide

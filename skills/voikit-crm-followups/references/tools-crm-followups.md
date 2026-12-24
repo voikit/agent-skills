@@ -1,0 +1,41 @@
+<!-- Generated from shared/generated/tools-crm-followups.md by scripts/sync_shared.py. Edit the source, not this copy. -->
+
+# Tools of `voikit-crm-followups`
+
+Generated from Voikit 5.7.0 on 2026-12-24. Do not edit: run `python3 scripts/generate_references.py`.
+
+What each tool this guide names is for, and what happens when you call it. The live tool description is the authority for arguments and formats: read it before the first call. A tool missing from your tool list is off for this connection (its section, the approval mode or the plan): say so, do not work around it.
+
+Sections of the connection these tools belong to: AI operators, Account settings, Billing (read only), Call center, Customers & tasks (CRM), Team (read only).
+
+| Tool | What it is for | Kind | When you call it |
+|---|---|---|---|
+| `agents_list_templates` | Voikit's ready agent templates (Persian first, own voice engine): slug, purpose, direction (inbound/outbound), what it does, the setup questions to ask the owner, which of this account's CRM task types it follows up and whether they already have an agent, and the agents already ... | read | reads only |
+| `billing_get_balance` | The account's credit balance and current plan (name, what it includes for agents). Read only; buying credit or changing the plan is done by the owner in the panel. | read | reads only |
+| `callcenter_get_config` | The account's live configuration with the ids and names the write tools take: business-hours tables (weekly hours, destinations in / after hours and on holidays), inbound numbers and where each sends calls, queues (members, strategy, wait), ring groups, voicemail boxes, upcoming ... | read | reads only |
+| `capabilities` | Call this first. Returns what THIS connection may do on the account: the tool groups that are on, the approval mode (readonly / propose / assisted / autonomous - what gets applied at once and what waits for the owner), the plan's ceilings and what is left today, the account's ... | read | reads only |
+| `crm_contact_history` | Everything that happened with one contact - calls, texts, chats, notes, changes - newest first, paged by `before`. | read | reads only |
+| `crm_get_customer` | One customer with contact details (phone masked unless allowed), tags, notes and their tasks. | read | reads only |
+| `crm_get_task` | One task with its customer, stage, assignees, notes and timeline. | read | reads only |
+| `crm_list_pipelines` | The CRM pipelines with their stages and task types (ids the task tools take). | read | reads only |
+| `crm_list_tasks` | Tasks on the CRM board, paged: filter by status (open / done...), pipeline, stage, customer, overdue, unassigned, due today, text search. Sorted by recent / due / created. | read | reads only |
+| `crm_task_by_code` | Find a task by its short tracking code (e.g. SH-1042, also "sh 1042" or Persian digits) - for "where is my complaint?". Returns status, stage, assignees and the latest timeline. | read | reads only |
+| `search` | Search across the account's customers, CRM tasks, conversations, knowledge Q&A and products (only the sections this connection may read). Returns ids to pass to `fetch`. | read | reads only |
+| `settings_smart_defaults_get` | How this account's panel is laid out for its business: the business profile Voikit built (field of work - and whether the site/pages corrected the sign-up choice -, individual/company, team, hours, booking, prices policy, style), how much of the panel is fitted (coverage), and ... | read | reads only |
+| `team_bot_status` | The account's own Bale/Telegram team bot: whether it is connected and working, its groups, how many people joined (and requests waiting for approval), when the nightly messages go, and - with include_day - today's team numbers (who took, finished or still holds what, unowned ... | read | reads only |
+| `team_list_members` | The account's team: member id, name, title, role, department, extension and status. Member ids are what crm_set_assignees and conversations_assign take. | read | reads only |
+| `agents_create_from_template` | Build a NEW operator on the own voice engine from one of Voikit's templates (agents_list_templates) and the owner's answers to its setup questions (keys from the template's questions; company_name and offerings are required). | write, medium risk | applies at once in autonomous mode and above; otherwise waits |
+| `crm_add_comment` | Add an internal note (comment) to a task. Customers never see it. | write, low risk | applies at once in assisted mode and above; waits in propose mode |
+| `crm_cancel_ai_call` | Cancel a pending scheduled action (AI call, reminder...) of a task by action_id (from crm_get_task). Applied at once - it only makes things safer. | write, low risk | applies at once in every mode that can write (it makes things safer) |
+| `crm_claim_task` | The person asking (the owner or a team member) takes a task that has no owner - in the panel or the team bot. It only succeeds while nobody holds the task; if someone took it first, the result says who. To give a task to someone else use crm_set_assignees or crm_transfer_task. | write, low risk | applies at once in assisted mode and above; waits in propose mode |
+| `crm_close_task` | Close a task with an outcome: won, lost, duplicate or no_action. | write, low risk | applies at once in assisted mode and above; waits in propose mode |
+| `crm_create_customer` | Create a customer file by phone number (if the number already exists, the existing file is used and enriched with the given name / email / company). Not revertible. | write, low risk | applies at once in assisted mode and above; waits in propose mode |
+| `crm_create_task` | Create a task on the board for an existing customer (customer_id from crm_list_customers / crm_get_customer). Give a clear title; optional description, priority (low/normal/high/urgent), due date, tags, pipeline/stage or task type (ids from crm_list_pipelines). | write, low risk | applies at once in assisted mode and above; waits in propose mode |
+| `crm_move_task` | Move a task to another stage of its pipeline (stage_id from crm_list_pipelines). | write, low risk | applies at once in assisted mode and above; waits in propose mode |
+| `crm_reopen_task` | Reopen a closed task. | write, low risk | applies at once in assisted mode and above; waits in propose mode |
+| `crm_schedule_ai_call` | Schedule an automatic AI call to the task's customer (uses account credit; placed inside the account's calling window). Always needs the owner's approval. Optional note for the operator and a time (default: as soon as the window allows). | write, medium risk | ALWAYS waits for the owner, also under full trust (it reaches a customer) |
+| `crm_set_assignees` | Set the complete list of people responsible for a task: team members (team_member ids from team_list_members) or the owner. Pass an empty list to leave it unassigned. | write, medium risk | applies at once in autonomous mode and above; otherwise waits |
+| `crm_set_followup_agent` | Choose which AI operator places the follow-up calls of one CRM task type (type ids from crm_list_pipelines, operator from agents_list; own-engine operators only), or clear it. Calls that were waiting for an agent of that type are released. | write, low risk | applies at once in assisted mode and above; waits in propose mode |
+| `crm_transfer_task` | Hand a task to someone else in a CRM: team members / the owner (ids from team_list_members), an AI operator (ai_agent id from agents_list) or a department (department_id from callcenter_get_config). | write, medium risk | applies at once in autonomous mode and above; otherwise waits |
+| `crm_update_task` | Change a task's title, description, priority, due date or tags. Pass only what changes. (Stage -> crm_move_task; close -> crm_close_task.) | write, low risk | applies at once in assisted mode and above; waits in propose mode |
+| `settings_smart_defaults_apply` | Applies recommended settings for this business (keys from settings_smart_defaults_get; empty = everything offered). adopt=true also lets Voikit keep the panel fitted automatically from now on (for accounts created before smart defaults). | write, medium risk | applies at once in autonomous mode and above; otherwise waits |

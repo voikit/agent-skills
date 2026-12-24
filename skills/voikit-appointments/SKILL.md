@@ -11,7 +11,7 @@ description: >-
 license: Apache-2.0
 compatibility: Needs the Voikit MCP server connected with the Call center section on (appointment tools live there); AI operators and CRM sections for booking by the operator and confirmation calls (see voikit-mcp).
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   tier: core
 ---
 
@@ -19,13 +19,13 @@ metadata:
 
 Voikit keeps one calendar for the account: working hours for bookings and a slot length. AI operators, the website widget and the team book into it.
 
-Read `references/operating-rules.md` first.
+Read `references/operating-rules.md` first. Tools: `references/tools-appointments.md`.
 
 ## Use it when / hand off when
 
 - Use it to book, cancel, review, and to switch on booking for an operator.
 - Reminder and confirmation calls are CRM follow-ups -> `voikit-crm-followups`.
-- Booking hours and slot length are set by the owner in the panel (Appointments settings).
+- Booking hours and slot length are set by the owner in the panel (Appointments settings). An operator's "transfer only in working hours" uses the same hours.
 
 ## Before you start
 
@@ -50,13 +50,13 @@ Read `references/operating-rules.md` first.
 ### Let an operator take bookings
 
 1. Check the operator: `agents_get`.
-2. Switch on booking for it with `agents_update` (the appointment booking setting). Show the owner what callers will be asked.
+2. Switch on booking for it with `agents_update` (the appointment booking setting). Show the owner what callers will be asked. Whether an operator confirms a booking or only takes a request is a decision right of the charter (`voikit-business-memory`).
 3. Add the rules that fit the business to the charter (`voikit-business-memory`): what must be asked, what cannot be promised.
 4. Test a booking call -> `voikit-qa-testing`.
 
 ### Confirmation before the appointment
 
-The appointments page sends no reminders by itself. Use an appointment-confirmation operator from the templates (`agents_list_templates`) mapped to the appointment task type, so each booking gets a confirmation call inside calling hours. Set it up in `voikit-crm-followups`.
+The appointments page sends no reminders by itself. Two ways, often both: a reminder text from the ready-made appointment templates (`voikit-sms`), and an appointment-confirmation operator from the templates (`agents_list_templates`) mapped to the appointment task type, so each booking gets a confirmation call inside calling hours (`voikit-crm-followups`). A missed-appointment follow-up template exists too.
 
 ## Decision rules
 
@@ -85,4 +85,5 @@ The appointments page sends no reminders by itself. Use an appointment-confirmat
 
 ## References
 
-- `references/operating-rules.md`
+- `references/operating-rules.md` - rules for every Voikit skill
+- `references/tools-appointments.md` - the tools of this guide

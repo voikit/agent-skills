@@ -1,0 +1,18 @@
+{
+ "ai-agent-transfer": "bf939e8c1ec7",
+ "ai-agents": "4a05e6ef5e07",
+ "ai-audio-intake": "cf2ba733cf00",
+ "crm-contacts": "78196b1830e0",
+ "crm-transfer": "59a15673ff68",
+ "num-buy-number": "d06d50d8de81",
+ "num-connect-pbx": "01efcd27a31e",
+ "num-shared-lines": "2bfa1c16faf2",
+ "out-campaign-create": "ef3962707dd9",
+ "out-campaign-manage": "e7a587d65e10",
+ "out-sms": "d0b238193d32",
+ "out-sms-library": "b66f6d6afdf0",
+ "plan-locks-and-gift-credit": "d5b0033a8e65",
+ "setup-plan": "450527a10b38",
+ "setup-testing": "2f825ec3bf36",
+ "setup-wizard": "27e6d44f06eb"
+}

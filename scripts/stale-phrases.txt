@@ -1,0 +1,17 @@
+# Wording that an older Voikit made true and a newer one made false.
+# One per line:  regular expression => why it is stale (shown by the lint).
+# The lint fails when a pattern comes back in skills/, shared/, templates/, bundle/, docs/, evals/ or the README.
+# Add a line whenever a product change makes a sentence of the skills wrong.
+
+voikit\.com/mcp => The MCP address is https://voikit.ai/mcp for everyone, whatever address the panel is used on.
+address (the person|they|you) signs? in (to Voikit )?with => The connector address no longer depends on the panel address.
+confirms the run with a one-time code => Campaigns: the owner's code is asked once per approved version when sending for approval; a campaign then runs after approval.
+Submit it for compliance review => Campaigns are "sent for Voikit's approval"; read the stage from campaigns_how_to_start.
+In every mode these always wait => Under full trust every change to the account applies; only a send to a customer waits.
+will (always )?wait for (their|the owner's) approval in every mode => Text with a link or number waits below full trust only; only a send to a customer waits in every mode.
+You cannot place calls\. => Assistants cannot place phone calls, but they can run the automatic operator test; say both.
+`callcenter_set_recording` only after => Calls are recorded by default; the tool switches it off or on at the owner's word.
+Switch on recording without => Recording is on by default.
+Buy, port or connect a phone number \| => Connecting the business's own phone system and a diverted line are done with tools now.
+export_tool_map\.py => Replaced by scripts/refresh_from_product.py.
+Task types cannot be edited by hand => Stages and fields are managed by the owner in CRM settings; say that instead.

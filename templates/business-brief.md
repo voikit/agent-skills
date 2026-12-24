@@ -11,8 +11,8 @@ Keep the owner's answers word for word. They go to `business_intake` as full tex
 | 3 | Your website and pages? (site, social pages, map listing) | We read what is there so we do not ask you for it. | a site address, a social page |
 | 4 | Working days and hours? Open on public holidays? | Outside these hours the operator behaves differently. | "Sat-Wed 9-20, Thu 9-14" or "Mon-Fri 9-17" |
 | 5 | Who should answer the phone first? (pick one of the six modes, or "you suggest") | The most important decision of the setup. | "AI operator first, transfer when needed" |
-| 6 | Which colleagues should calls be connected to? (name, role or department, mobile) | To transfer calls. "None" is a valid answer. | "Maryam, front desk, mobile ..." |
-| 7 | Three things the operator must never say or promise? | These become the operator's hard rules. | discounts, exact delivery time, a medical diagnosis |
+| 6 | Which colleagues should calls be connected to, and what does each handle? (name, role, what they deal with, mobile or desk extension) | To connect each caller to the right person. "None" is a valid answer. | "Maryam, front desk: bookings and general questions, mobile ..." |
+| 7 | Three things the operator must never say or promise - and what may it decide alone? | These become the hard rules and the decision rights. | never: a delivery time, a diagnosis; may: quote price ranges, take a booking request |
 | 8 | When must it always connect to a person? | So the operator knows when to step back. | a serious complaint, price negotiation, "let me talk to the manager" |
 
 ## Where each answer goes
@@ -24,9 +24,9 @@ Keep the owner's answers word for word. They go to `business_intake` as full tex
 | 3 | Knowledge base (website), business profile | `knowledge_add_site`, `business_profile_get` |
 | 4 | Business hours and holidays, booking hours | `callcenter_set_hours`, `callcenter_add_holiday`, `memory_learn_fact` |
 | 5 | Answering mode -> call routing | `settings_business_profile_set`, `callcenter_set_destination` |
-| 6 | Ring group / queue / transfer / departments (phone users are created in the panel) | `callcenter_create_ring_group`, `agents_set_transfer`, `agents_set_departments` |
-| 7 | Hard rules of the charter | `business_intake`, `memory_set_rules` |
-| 8 | Hand-over topics and transfer | `business_intake`, `agents_set_transfer` |
+| 6 | Colleagues' roles and job descriptions, ring group / queue, the operator's transfer (phone users are created in the panel; desk phones behind their own phone system by tool) | `callcenter_set_colleague_job`, `callcenter_create_ring_group`, `agents_set_transfer_colleagues`, `agents_set_transfer` |
+| 7 | Hard rules and decision rights of the charter | `business_intake`, `memory_set_rules`, `memory_set_decisions` |
+| 8 | Hand-over topics and transfer | `business_intake`, `memory_set_decisions`, `agents_set_transfer_colleagues` |
 
 ## Optional modules (only the ones that fit the business)
 
@@ -36,3 +36,7 @@ Keep the owner's answers word for word. They go to `business_intake` as full tex
 - Orders: online store and its platform, shipping and payment methods, delivery times.
 - Messaging: where customers write to you, who should reply (AI, team, AI then team).
 - Identity and tone: operator name, voice gender, formal or friendly, a greeting you already like, languages.
+- Telephony today: a plain line, an office phone system (which one, and who looks after it), or nothing yet; whether you want to keep your number.
+- After the call: what you need to see from every call (an address, an order number, the device model), and who in the team reads it.
+- The team: who takes new requests, and whether the team would take tasks from a messenger group.
+- Recordings: do you have recorded calls or voice notes Voikit could learn from?

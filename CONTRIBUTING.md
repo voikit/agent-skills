@@ -24,11 +24,12 @@ Details: [AGENTS.md](AGENTS.md) and [docs/writing-a-skill.md](docs/writing-a-ski
 
 1. Edit sources (`skills/*/SKILL.md`, `shared/`, `templates/`), then run:
    ```
+   python3 scripts/generate_references.py
    python3 scripts/sync_shared.py
    python3 scripts/lint_skills.py
    ```
-2. Test the skill on a real Voikit test account, in at least one assistant, with the scenarios in [evals/README.md](evals/README.md). Say in the pull request which assistant you used and what happened.
-3. Add a line to `CHANGELOG.md` and bump the skill's `metadata.version`.
+2. Test the skill on a real Voikit test account, in at least one assistant, with the scenarios in [evals/](evals/README.md). Say in the pull request which assistant you used and what happened.
+3. Add a line to `CHANGELOG.md`. Versions are bumped by maintainers at release time, for the whole set.
 4. Use Conventional Commits and sign off your commits (`git commit -s`).
 
 ## Checklist
